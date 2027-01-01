@@ -1,0 +1,36 @@
+/* Foster Sponsor demo styles — plain, no framework. */
+:root { --accent: #0b6e4f; --warn: #b3541e; --bg: #faf7f2; --card: #fff; --line: #e3ddd2; }
+* { box-sizing: border-box; }
+body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; margin: 0; background: var(--bg); color: #222; line-height: 1.5; }
+.demo-banner { background: #facc15; color: #111; font-weight: 700; text-align: center; padding: .7rem 1rem; font-size: 1rem; border-bottom: 3px solid #111; }
+.synthetic-tag { display: inline-block; background: #facc15; color: #111; font-weight: 700; border: 1px solid #111; border-radius: 4px; padding: .1rem .45rem; font-size: .85rem; }
+header { background: var(--accent); color: #fff; padding: 1.2rem 1.5rem; }
+header h1 { margin: 0; }
+.tagline { margin: .3rem 0; opacity: .95; }
+.notice { background: #fff3cd; color: #5c3d00; border: 1px solid #e6c87a; border-radius: 6px; padding: .6rem .8rem; }
+header .notice { background: rgba(255,255,255,.15); color: #fff; border-color: rgba(255,255,255,.4); }
+nav { margin-top: .8rem; display: flex; flex-wrap: wrap; gap: .5rem; }
+nav button { background: rgba(255,255,255,.18); color: #fff; border: 1px solid rgba(255,255,255,.5); border-radius: 999px; padding: .4rem 1rem; cursor: pointer; }
+nav button.active { background: #fff; color: var(--accent); }
+main { max-width: 960px; margin: 0 auto; padding: 1.5rem; }
+section[hidden] { display: none; }
+form#quiz { display: grid; gap: .8rem; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 1rem; }
+form#quiz label { display: block; }
+button { background: var(--accent); color: #fff; border: none; border-radius: 8px; padding: .6rem 1.1rem; cursor: pointer; font-size: 1rem; }
+button:hover { opacity: .92; }
+#results, #shelter-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; margin-top: 1rem; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; cursor: pointer; }
+.card img { width: 100%; height: 170px; object-fit: cover; display: block; }
+.card .body { padding: .8rem; }
+.card h3 { margin: 0 0 .3rem; }
+.score { font-size: 1.6rem; font-weight: 700; color: var(--accent); }
+.risk-high { color: #b3261e; font-weight: 700; }
+.risk-medium { color: var(--warn); font-weight: 700; }
+.risk-low { color: var(--accent); font-weight: 700; }
+.badge { display: inline-block; background: #eef6f1; border-radius: 4px; padding: .1rem .4rem; font-size: .85rem; }
+.veto { color: #b3261e; font-weight: 700; }
+table { border-collapse: collapse; width: 100%; background: var(--card); }
+th, td { border: 1px solid var(--line); padding: .5rem .7rem; text-align: left; }
+footer { max-width: 960px; margin: 0 auto; padding: 1rem 1.5rem 2rem; color: #666; font-size: .9rem; }
+#detail-body img { max-width: 420px; width: 100%; border-radius: 10px; }
+#card-body { background: var(--card); border: 2px dashed var(--accent); border-radius: 10px; padding: 1rem; margin: .8rem 0; }

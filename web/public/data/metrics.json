@@ -1,0 +1,122 @@
+{
+  "data_notice": "REAL Kaggle Adoption Prediction data, aggregate metrics only (n=14993, stay rate 0.497). Demo pet cards remain SYNTHETIC data; no real competition records are published in the demo.",
+  "mode": "kaggle",
+  "lightgbm_groupkfold": {
+    "roc_auc": 0.6654,
+    "pr_auc": 0.6636,
+    "pr_baseline": 0.4973,
+    "brier": 0.2313,
+    "top20_precision": 0.9,
+    "top20_hits": 18,
+    "n": 14993,
+    "positive_rate": 0.4973
+  },
+  "lightgbm_groupkfold_calibrated": {
+    "roc_auc": 0.6679,
+    "pr_auc": 0.6564,
+    "pr_baseline": 0.4973,
+    "brier": 0.2275,
+    "top20_precision": 1.0,
+    "top20_hits": 20,
+    "n": 14993,
+    "positive_rate": 0.4973
+  },
+  "logistic_regression_groupkfold": {
+    "roc_auc": 0.6546,
+    "pr_auc": 0.6498,
+    "pr_baseline": 0.4973,
+    "brier": 0.2323,
+    "top20_precision": 0.85,
+    "top20_hits": 17,
+    "n": 14993,
+    "positive_rate": 0.4973
+  },
+  "segments": {
+    "Type": [
+      {
+        "segment": "1",
+        "n": 8132,
+        "positive_rate": 0.5365,
+        "roc_auc": 0.6668
+      },
+      {
+        "segment": "2",
+        "n": 6861,
+        "positive_rate": 0.4508,
+        "roc_auc": 0.6596
+      }
+    ],
+    "Health": [
+      {
+        "segment": "1",
+        "n": 14478,
+        "positive_rate": 0.4947,
+        "roc_auc": 0.667
+      },
+      {
+        "segment": "2",
+        "n": 481,
+        "positive_rate": 0.5593,
+        "roc_auc": 0.6677
+      },
+      {
+        "segment": "3",
+        "n": 34,
+        "positive_rate": 0.7353,
+        "roc_auc": 0.8489
+      }
+    ],
+    "AgeBin": [
+      {
+        "segment": "0-3m",
+        "n": 7952,
+        "positive_rate": 0.4098,
+        "roc_auc": 0.6159
+      },
+      {
+        "segment": "3-12m",
+        "n": 4259,
+        "positive_rate": 0.5945,
+        "roc_auc": 0.6459
+      },
+      {
+        "segment": "1-3y",
+        "n": 1824,
+        "positive_rate": 0.6206,
+        "roc_auc": 0.6952
+      },
+      {
+        "segment": "3y+",
+        "n": 958,
+        "positive_rate": 0.5564,
+        "roc_auc": 0.6757
+      }
+    ],
+    "FeeBin": [
+      {
+        "segment": "(-1.001, 0.0]",
+        "n": 12663,
+        "positive_rate": 0.4947,
+        "roc_auc": 0.6646
+      },
+      {
+        "segment": "(0.0, 100.0]",
+        "n": 1470,
+        "positive_rate": 0.5231,
+        "roc_auc": 0.6829
+      },
+      {
+        "segment": "(100.0, 300.0]",
+        "n": 660,
+        "positive_rate": 0.5167,
+        "roc_auc": 0.6938
+      },
+      {
+        "segment": "(300.0, 10000.0]",
+        "n": 200,
+        "positive_rate": 0.405,
+        "roc_auc": 0.6194
+      }
+    ]
+  }
+}

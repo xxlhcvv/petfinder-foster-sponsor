@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Foster Sponsor — AI foster matching + monthly sponsorship</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="demo-banner" role="note">⚠ SYNTHETIC DEMO DATA · 合成演示数据 — These are NOT real PetFinder.my listings. No real pets, no real money. All checkouts are SIMULATED. 这些不是真实待领养宠物，照片为示意图，不会扣款。</div>
+<header>
+  <h1>🐾 Foster Sponsor</h1>
+  <p class="tagline">AI finds the foster home a waiting pet needs. You sponsor that one pet, every month.</p>
+  <p class="notice"><strong>SYNTHETIC DEMO DATA.</strong> These are not real PetFinder.my listings. No real pets, no real money. All checkouts are <strong>SIMULATED</strong> — nothing is charged.</p>
+  <nav>
+    <button data-view="foster" class="active">Find a foster match</button>
+    <button data-view="shelter">Shelter view</button>
+    <button data-view="cost">Cost</button>
+    <button data-view="model">Model &amp; method</button>
+  </nav>
+</header>
+
+<main>
+  <!-- Foster flow -->
+  <section id="view-foster">
+    <h2>1-minute foster questionnaire</h2>
+    <p>Answer 8 questions. Matching runs entirely in your browser — no data leaves this page.</p>
+    <form id="quiz">
+      <label>Daily time you can give a pet (hours)
+        <input type="range" id="q-time" min="0" max="8" step="1" value="3"> <span id="q-time-v">3h</span></label>
+      <label>Your home space
+        <select id="q-space"><option value="0.3">Small apartment</option><option value="0.6" selected>Medium flat</option><option value="1">House with garden</option></select></label>
+      <label>Activity level you want
+        <select id="q-energy"><option value="0.3">Calm companion</option><option value="0.6" selected>Moderate</option><option value="1">Very active</option></select></label>
+      <label>Can you handle medical care (medication, vet visits)?
+        <select id="q-medical"><option value="0.2">Not really</option><option value="0.6" selected>Basic care is fine</option><option value="1">Confident with medication</option></select></label>
+      <label>Foster experience
+        <select id="q-experience"><option value="0">None yet</option><option value="0.5" selected>Some</option><option value="1">Experienced</option></select></label>
+      <label>Young children at home? <input type="checkbox" id="q-children"></label>
+      <label>Other pets at home? <input type="checkbox" id="q-otherpets"></label>
+      <label>Landlord allows pets? <input type="checkbox" id="q-landlord" checked></label>
+      <label>How many weeks can you foster?
+        <input type="range" id="q-weeks" min="2" max="26" step="1" value="8"> <span id="q-weeks-v">8 weeks</span></label>
+      <label>Monthly budget you could sponsor (USD)
+        <select id="q-budget"><option value="0.3">$5</option><option value="0.6" selected>$15</option><option value="1">$30</option></select></label>
+      <button type="submit">Find my matches →</button>
+    </form>
+    <div id="results"></div>
+  </section>
+
+  <!-- Pet detail + simulated checkout -->
+  <section id="detail" hidden>
+    <button id="back">← Back to matches</button>
+    <div id="detail-body"></div>
+    <h3>Monthly sponsorship — SIMULATED checkout</h3>
+    <p class="notice">SIMULATED. No card is charged, no money moves. This demonstrates the flow only.</p>
+    <div id="funding"></div>
+    <label>Choose a tier:
+      <select id="tier"><option value="5">$5 / month — food pack</option><option value="15" selected>$15 / month — food + foster</option><option value="30">$30 / month — full care</option></select></label>
+    <button id="checkout">Simulate sponsorship (SIMULATED)</button>
+    <div id="sponsor-card" hidden>
+      <h3>Your sponsorship card</h3>
+      <div id="card-body"></div>
+      <button id="download-card">Download card (.html)</button>
+      <p><small>Shareable card — synthetic demo, not a real sponsorship.</small></p>
+    </div>
+  </section>
+
+  <!-- Shelter view -->
+  <section id="view-shelter" hidden>
+    <h2>Shelter view — pets waiting longest, first</h2>
+    <p><span class="synthetic-tag">SYNTHETIC · 合成数据</span> <strong>All pets shown here are synthetic demo data, not real listings.</strong></p>
+    <p>Sorted by stay-risk (calibrated model probability of still waiting after 31 days). Highest risk first, so staff follow up where it matters.</p>
+    <div id="shelter-list"></div>
+  </section>
+
+  <!-- Cost view -->
+  <section id="view-cost" hidden>
+    <h2>Cost — per 1,000 monthly active users</h2>
+    <div id="cost-body"><p>Loading cost model…</p></div>
+    <p><small>Conversion rates and sponsorship amounts are <strong>assumptions</strong>, not measured data. No real fundraising has been tested.</small></p>
+  </section>
+
+  <!-- Model view -->
+  <section id="view-model" hidden>
+    <h2>Model &amp; method</h2>
+    <div id="model-body"><p>Loading metrics…</p></div>
+    <p>Stay-risk model: P(AdoptionSpeed ≥ 3), i.e. still waiting after 31 days.
+       Baseline Logistic Regression vs LightGBM, validated with GroupKFold by rescuer
+       (same rescuer's pets never leak across folds) plus a StratifiedKFold control.
+       Scores are pre-computed offline; the browser only runs the 8-dimension matching formula.</p>
+    <p><a href="data-notice.md">Data notice</a> · <a href="https://github.com/xxlhcvv/petfinder-foster-sponsor">GitHub repository</a></p>
+  </section>
+</main>
+<footer>
+  <p>Foster Sponsor — PetFinder.my AI Fur Good (Kaggle). Synthetic demo data only. Simulated checkout, no real payment. Demo stays online through judging (~30 Apr 2027).</p>
+</footer>
+<script src="match.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

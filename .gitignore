@@ -1,0 +1,27 @@
+__pycache__/
+.venv/
+*.pyc
+.env
+.env.*
+!.env.example
+data/raw/
+data/real/
+*.csv
+!data/synthetic/README.md
+.DS_Store
+.ipynb_checkpoints/
+# --- added 2027-01-01, pre-push audit ---
+# Trained model + run outputs (model.joblib is trained on real Kaggle data;
+# aggregate metrics are already published in web/public/data/metrics.json)
+outputs/
+*.joblib
+*.pkl
+*.pickle
+# Test / build artefacts
+.pytest_cache/
+*.log
+.coverage
+# Deployment bundles (reproducible from web/; ~627 KB each, not source)
+*.zip
+# Internal status log (mentions a collaborator by name; not for public repo)
+STATUS.md
