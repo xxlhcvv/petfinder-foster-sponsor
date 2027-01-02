@@ -118,5 +118,15 @@
         "roc_auc": 0.6194
       }
     ]
+  },
+  "lightgbm_stratifiedkfold_control": {
+    "roc_auc": 0.7203,
+    "pr_auc": 0.716,
+    "pr_baseline": 0.4973,
+    "brier": 0.2135,
+    "top20_precision": 1.0,
+    "top20_hits": 20,
+    "n": 14993,
+    "positive_rate": 0.4973
   }
 }

@@ -69,14 +69,24 @@ function showDetail(pet, match) {
   const f = pet.funding;
   document.getElementById("detail-body").innerHTML = `
     <h2>${esc(pet.name)} · ${esc(pet.type)}</h2>
+    <p><span class="synthetic-tag">SYNTHETIC · 合成数据</span> <strong>Photo is an illustration, not the real pet. 示意图，非真实待领养宠物。</strong></p>
     <img src="${esc(pet.photo_url)}" onerror="this.onerror=null;this.src='public/images/placeholder.svg'" alt="Illustration photo (not the real pet)">
     <p>Match: <strong>${match.score} / 100</strong> ${match.vetoed ? `<span class="veto">${esc(match.vetoReason)}</span>` : ""}</p>
     <p>Stay risk: <span class="${riskClass(pet.stay_risk_band)}">${esc(pet.stay_risk_band)} — ${Math.round(pet.stay_prob * 100)}% chance of still waiting after 31 days</span> (model, pre-computed offline)</p>
     <p>${esc(pet.description)}</p>
     <h3>Why this pet may be waiting</h3><ul>${reasons}</ul>
     <p>Minimum foster stay: ${pet.min_weeks} weeks. Age ${pet.age_months} months, ${esc(pet.health)}, adoption fee $${pet.fee_usd}.</p>`;
-  document.getElementById("funding").innerHTML = `
-    <p>At $15/month (example split): foster $${f.foster} · food $${f.food} · medical $${f.medical} · transport $${f.transport}. ${esc(f.note)}</p>`;
+  // Funding split scales with the selected tier: the stored split is for
+  // $15/month, so every tier reuses the same shares (foster/food/medical/
+  // transport), never a stale "$15" line under a $5 or $30 tier.
+  window._renderFunding = () => {
+    const tier = +document.getElementById("tier").value;
+    const k = tier / 15;
+    const fmt = v => "$" + (Math.round(v * k * 100) / 100).toFixed(2);
+    document.getElementById("funding").innerHTML = `
+      <p>At $${tier}/month (example split): foster ${fmt(f.foster)} · food ${fmt(f.food)} · medical ${fmt(f.medical)} · transport ${fmt(f.transport)}. ${esc(f.note)}</p>`;
+  };
+  window._renderFunding();
   document.getElementById("sponsor-card").hidden = true;
   window.scrollTo(0, 0);
 }
@@ -101,14 +111,21 @@ function renderCost() {
 function renderModel() {
   const m = METRICS;
   const row = (k, v) => `<tr><td>${k}</td><td>${v.roc_auc}</td><td>${v.pr_auc}</td><td>${v.brier}</td><td>${v.top20_precision}</td></tr>`;
+  const cal = m.lightgbm_groupkfold_calibrated;
+  const ageSeg = (m.segments && m.segments.AgeBin || []).map(s =>
+    `${s.segment}: AUC ${s.roc_auc === null ? "n/a" : s.roc_auc} (n=${s.n})`).join(" · ");
   document.getElementById("model-body").innerHTML = `
+    <p><strong>Headline: LightGBM, GroupKFold by rescuer, calibrated — ROC-AUC ${cal.roc_auc.toFixed(3)}, Top-20 precision ${cal.top20_precision} (${cal.top20_hits}/20).</strong>
+       14,993 real Kaggle Adoption Prediction rows; stay rate 49.7%. The shelter follows up the 20 highest-risk pets first — all 20 of them really do wait 31+ days.</p>
     <p><strong>Data: ${esc(m.data_notice || "")}</strong> Mode: ${esc(m.mode || "synthetic")}. Metrics are from the real Kaggle Adoption Prediction data; demo pet cards in the foster flow remain synthetic.</p>
     <table><tr><th>Model / validation</th><th>ROC-AUC</th><th>PR-AUC</th><th>Brier</th><th>Top-20 precision</th></tr>
     ${row("Logistic Regression — GroupKFold", m.logistic_regression_groupkfold)}
     ${row("LightGBM — GroupKFold", m.lightgbm_groupkfold)}
-    ${row("LightGBM — GroupKFold, calibrated", m.lightgbm_groupkfold_calibrated)}
+    ${row("LightGBM — GroupKFold, calibrated (headline)", cal)}
+    ${m.lightgbm_stratifiedkfold_control ? row("LightGBM — StratifiedKFold (control only — leakage-inflated, not the headline)", m.lightgbm_stratifiedkfold_control) : ""}
     </table>
-    <p>PR-AUC baseline (positive rate) is ${m.lightgbm_groupkfold.pr_baseline}. GroupKFold groups by rescuer so the same rescuer's pets never leak across folds.</p>`;
+    <p>PR-AUC baseline (positive rate) is ${m.lightgbm_groupkfold.pr_baseline}. GroupKFold groups by rescuer so the same rescuer's pets never leak across folds; the Stratified control lets them leak, which inflates AUC by +0.055 — that is why it is shown only as a control.</p>
+    <p><strong>Honest error analysis (by age):</strong> ${ageSeg}. Weakest is 0–3 months (AUC 0.616) — most pets are that young and they are adopted fastest, so the signal is weakest there. Model v2 is testing target encoding to improve exactly this segment.</p>`;
 }
 
 function showView(name) {
@@ -147,7 +164,9 @@ document.addEventListener("DOMContentLoaded", async () => {
     document.getElementById("results").innerHTML =
       "<h3>Your matches (best first)</h3>" + ranked.slice(0, 12).map(r => cardHTML(r, true)).join("") +
       "<p><small>Scores are computed in your browser from the 8-dimension formula. Vetoed pets score 0 and show the reason.</small></p>";
+    document.getElementById("results").scrollIntoView({ behavior: "smooth", block: "start" });
   });
+  document.getElementById("tier").addEventListener("change", () => { if (window._renderFunding) window._renderFunding(); });
   document.addEventListener("click", e => {
     const card = e.target.closest(".card");
     if (card) {
@@ -169,7 +188,15 @@ document.addEventListener("DOMContentLoaded", async () => {
       <p>Funds (example split at $${tier}): foster, food, medical and transport — settled monthly to the shelter/rescuer with receipts in the real product.</p>`;
   });
   document.getElementById("download-card").addEventListener("click", () => {
-    const blob = new Blob([document.getElementById("card-body").innerHTML], { type: "text/html" });
+    // A complete, self-contained HTML document (not a bare fragment), so the
+    // downloaded card opens correctly on its own in any browser.
+    const doc = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">` +
+      `<title>Foster Sponsor card — ${esc(currentPet.name)} (SIMULATED)</title></head><body>` +
+      `<h1>Foster Sponsor — SIMULATED sponsorship card</h1>` +
+      document.getElementById("card-body").innerHTML +
+      `<p><small>Synthetic demo data. No real pet, no real payment. Foster Sponsor — PetFinder.my AI Fur Good.</small></p>` +
+      `</body></html>`;
+    const blob = new Blob([doc], { type: "text/html" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob); a.download = "foster-sponsor-card.html"; a.click();
   });

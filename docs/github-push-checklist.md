@@ -4,7 +4,7 @@ Prepared 2027-01-01. **Do NOT push before completing every item below.**
 Local repo: `~/workspace/goals/petfinder-ai-fur-good/project/`
 Remote: `https://github.com/xxlhcvv/petfinder-foster-sponsor` (exists, README only, public)
 
-## 1. What will be pushed (46 files, verified with `git add -n -A`)
+## 1. What will be pushed (47 files, verified with `git add -n -A`)
 
 - `.gitignore`, `LICENSE` (MIT), `README.md`, `DATA_NOTICE.md`, `Makefile`,
   `requirements.txt`
@@ -74,6 +74,43 @@ git add -A
 git commit -m "Foster Sponsor: stay-risk model + static demo (PetFinder AI Fur Good, in progress)"
 git push -u origin main
 ```
+
+## 7. Second push (optimized version) — audit passed 2027-01-02, browser steps pending
+
+First push LANDED 2027-01-01 22:26 CST via the browser route: commit
+`07f45d88`, 47 files on `main` (verified on the repo page). The §6 note
+"Nothing has been pushed yet" is now out of date for push 1.
+
+Second push = the 13 files in the 2027-01-02 dry run (re-run of §4):
+- Modified: `README.md` (real-data headline 0.668),
+  `scripts/train.py` (mode-aware data notice + Stratified control in demo
+  metrics), `src/features.py` (docstring correction), `web/app.js`
+  (funding follows tier, full-HTML card download, scroll to results,
+  model-page headline), `scripts/flowtest.js` (new checks),
+  `web/public/data/metrics.json` (Stratified control row),
+  `docs/github-push-checklist.md` (this file).
+- New: `scripts/v2_experiment.py`,
+  `docs/video-script-code-for-humanity.md`,
+  `docs/screenshot-checklist-code-for-humanity.md`,
+  `docs/model-v2-notes.md`.
+- Plus `.gitignore` (added `kaggle.json` rule — the file does not exist,
+  the rule is preventive) and force-added `outputs/v2_experiment.json`
+  (aggregate numbers only, no IDs; the only `outputs/` exception — do NOT
+  add any other `outputs/` file).
+- Audit 2027-01-02 per the leak-audit skill: ignore checks all cover
+  private paths; secret grep only prose words; no 32-hex real IDs;
+  pets.json 120/120 synthetic SYNTH-; metrics.json aggregates only;
+  notebook 18 cells, 0 stored outputs. **Passed, no leak found.**
+- Artifact: `foster-sponsor-push-v2.zip` (48 files = 47 + v2_experiment.json,
+  889,571 bytes, audited by extraction + grep; no model/data/STATUS/.zip).
+- Web redeploy artifact: rebuilt `foster-sponsor-web-root.zip` (23 files
+  flat, index.html at root, banner present, local HTTP 200).
+- Still to do in the browser: push the v2 zip via GitHub web + temporary
+  Actions unzip (same as push 1), verify commit number + file count on the
+  repo page; redeploy the web zip to Cloudflare Pages `foster-sponsor` and
+  verify https://foster-sponsor.pages.dev/ root + yellow banner.
+- Second-push commit number and deploy time: **TBD — fill in after the
+  browser steps.** No competition has been submitted.
 
 ## 6. Auth still needed — NOT done
 

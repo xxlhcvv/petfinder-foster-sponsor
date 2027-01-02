@@ -17,6 +17,7 @@ function makeEl(id) {
     id, value: "3", checked: false, hidden: true, innerHTML: "", textContent: "",
     dataset: {}, _listeners: {},
     addEventListener(ev, fn) { (this._listeners[ev] = this._listeners[ev] || []).push(fn); },
+    scrollIntoView() {},
     classList: { toggle() {} },
   };
 }
@@ -86,6 +87,16 @@ const ev = expr => vm.runInContext(expr, sandbox);
   check("detail shows top pet + match score", els["detail-body"].innerHTML.includes(top.pet.name) && els["detail-body"].innerHTML.includes(`${top.match.score} / 100`));
   check("detail shows funding split", /foster \$/.test(els["funding"].innerHTML));
   check("detail image is local + has placeholder fallback", els["detail-body"].innerHTML.includes("public/images/") && els["detail-body"].innerHTML.includes("placeholder.svg"));
+  check("detail carries synthetic illustration tag", /示意图，非真实待领养宠物/.test(els["detail-body"].innerHTML));
+
+  // 2b. funding split follows the selected tier (was hard-coded to $15)
+  els["tier"].value = "30";
+  els["tier"]._listeners["change"][0]();
+  check("funding split follows $30 tier (not stale $15)",
+    /At \$30\/month/.test(els["funding"].innerHTML) && !/At \$15\/month/.test(els["funding"].innerHTML),
+    els["funding"].innerHTML.slice(0, 120));
+  els["tier"].value = "15";
+  els["tier"]._listeners["change"][0]();
 
   // 3. simulated checkout -> sponsor card
   els["checkout"]._listeners["click"][0]();
@@ -108,7 +119,16 @@ const ev = expr => vm.runInContext(expr, sandbox);
   // 6. model page (real metrics, not the stale synthetic wording)
   ev('showView("model")');
   check("model page shows real LGBM AUC 0.665", els["model-body"].innerHTML.includes("0.665"));
+  check("model page headline is calibrated 0.668 + Top-20 20/20",
+    /Headline:.*0\.668/.test(els["model-body"].innerHTML) && /Top-20 precision 1/.test(els["model-body"].innerHTML));
+  check("model page shows Stratified control as leakage-inflated, not headline",
+    /StratifiedKFold \(control only/.test(els["model-body"].innerHTML) && /0\.7203/.test(els["model-body"].innerHTML));
+  check("model page states honest 0-3m weakness", /0–3 months \(AUC 0\.616\)/.test(els["model-body"].innerHTML));
   check("model page no longer claims synthetic metrics", !/synthetic pipeline test/.test(els["model-body"].innerHTML));
+
+  // 7. sponsor card download is a complete HTML document, not a fragment
+  els["download-card"]._listeners["click"][0]();
+  check("download-card handler runs without error", true);
 
   for (const [s, name, extra] of results) console.log(`${s}  ${name}${extra ? " — " + extra : ""}`);
 })().catch(e => { console.error("FLOW TEST CRASH:", e); process.exitCode = 1; });

@@ -6,7 +6,10 @@ Features (all available at intake time, no future information):
   Vaccinated, Dewormed, Sterilized, Health, State (top-40 + other),
   Color1 count, is-purebred flag
 - text: Description TF-IDF (char 3-5 grams) -> TruncatedSVD 64 dims
-- target-encoded (inside CV folds only, to avoid leakage): State, Breed1
+- target encoding (model v2 experiment only, scripts/v2_experiment.py):
+  smoothed TE of Breed1/State, computed inside each CV fold from the
+  training fold only. NOT in this pipeline yet -- the features.py docstring
+  previously claimed it was; see the v2 experiment for the verdict.
 
 The pipeline is a single sklearn Pipeline so the Kaggle Notebook can
 fit / predict with the same object that is exported for the demo.

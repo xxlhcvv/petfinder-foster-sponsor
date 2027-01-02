@@ -115,13 +115,24 @@ def main() -> None:
     results["runtime_seconds"] = round(time.time() - t0, 1)
     (out_dir / "metrics.json").write_text(
         json.dumps(results, indent=2, ensure_ascii=False), encoding="utf-8")
-    # Metrics copy for the static demo.
+    # Metrics copy for the static demo. The notice must match the mode:
+    # a kaggle-mode rerun must never resurrect the synthetic wording.
+    notice = (
+        "REAL Kaggle Adoption Prediction data, aggregate metrics only "
+        "(n=14993, stay rate 0.497). Demo pet cards remain SYNTHETIC data; "
+        "no real competition records are published in the demo."
+        if args.mode == "kaggle" else
+        "SYNTHETIC data metrics (pipeline test). Real-data metrics will replace these."
+    )
     demo_metrics = {
-        "data_notice": "SYNTHETIC data metrics (pipeline test). Real-data metrics will replace these.",
+        "data_notice": notice,
         "mode": args.mode,
         "lightgbm_groupkfold": results["lightgbm_groupkfold"],
         "lightgbm_groupkfold_calibrated": results["lightgbm_groupkfold_calibrated"],
         "logistic_regression_groupkfold": results["logistic_regression_groupkfold"],
+        # Stratified control, labelled as leakage-inflated: shown on the
+        # model page only as a control row, never as the headline.
+        "lightgbm_stratifiedkfold_control": results["lightgbm_stratifiedkfold"],
         "segments": segments,
     }
     web_metrics = Path("web/public/data/metrics.json")

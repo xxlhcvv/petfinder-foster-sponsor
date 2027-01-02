@@ -25,3 +25,6 @@ outputs/
 *.zip
 # Internal status log (mentions a collaborator by name; not for public repo)
 STATUS.md
+
+# Kaggle API credential file (never in repo)
+kaggle.json
